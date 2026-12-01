@@ -45,6 +45,7 @@
         'stickman-chameleon',
         'treasure-hunter-mqc',
         'jump-guys',
+        'appraiser',
     ];
 
     const BLUR_AMOUNT = '15px';
