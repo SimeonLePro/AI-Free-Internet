@@ -38,6 +38,7 @@
         'forward-assault',
         'real-or-fake-pawn-shop',
         'football-manager-journey'
+        'sports-car-championship',
     ];
 
     const BLUR_AMOUNT = '15px';
