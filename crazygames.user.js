@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
-// @namespace    https://github.com/SimeonLePro/AI-Free-Internet
+// @namespace    https://github.com/AI-Free-Internet
 // @version      2.0.0
 // @description  Blur selected game images on CrazyGames
 // @match        *://*.crazygames.com/*
@@ -68,6 +68,31 @@
         'escape-road-3',
         'rally-racer-dirt',
         'streamer-rise',
+        'snowball-evolution',
+        'city-chaos-sandbox',
+        'card-heroes-hpq',
+        'popcorn-palace-cinema-tycoon-dxm',
+        'hiddenobject-investigative-reporter',
+        'pet-lab-lsm',
+        'bolt-bounty',
+        'dude-vs-winter',
+        'mechamagnet-io-jby',
+        'orc-chase-whj',
+        'dig-to-china-vny',
+        'penalty-clash-mdg',
+        'city-tycoon-2-0',
+        'sunrise-hospital-tycoon',
+        'fly-up',
+        'obby-sneeze-escape-1',
+        'galaxy-chaos-sandbox',
+        'pocket-dino-world-clicker',
+        'elf-factory-tycoon',
+        'gownmaker',
+        'obby-swim-for-egg-rdf',
+        'evolution-simulator-jzs',
+        'pop-the-bubble',
+        'dino-frenzy',
+        'dirty-planet-drv',
     ];
 
     const BLUR_AMOUNT = '15px';
