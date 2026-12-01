@@ -1,4 +1,3 @@
-
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
 // @namespace    https://github.com/AI-Free-Internet
@@ -46,6 +45,11 @@
         'treasure-hunter-mqc',
         'jump-guys',
         'appraiser',
+        'reboot-shop',
+        'build-a-plane-xea',
+        'formula-racing-championship',
+        'god-mode-city-destroyer',
+        'overtake-challenge-3d',
     ];
 
     const BLUR_AMOUNT = '15px';
