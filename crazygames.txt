@@ -2,8 +2,8 @@
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
 // @namespace    https://github.com/AI-Free-Internet
-// @version      1.4.1
-// @description  Blur selected images on CrazyGames
+// @version      2.0.0
+// @description  Blur selected game images on CrazyGames
 // @match        *://*.crazygames.com/*
 // @grant        none
 // @run-at       document-idle
@@ -12,43 +12,42 @@
 (() => {
     'use strict';
 
-    const BLOCKED_IMAGES = [
-        'bid-boss_16x9-cover.png',
-        'zero-gravity-battleground_16x9-cover.png',
-        'trump-tower-defense_16x9-cover.png',
-        'eldritch-mob_16x9-cover.png',
-        'london-padel-club_2x3-cover.png',
-        'escape-tsunami-for-brainrots-wfe_16x9-cover',
-        'lucky-brainrot-blocks-online-ehx_16x9-cover',
-        'gin-rummy-zal_16x9-cover.png',
-        'aod---art-of-defense_16x9-cover.png',
-        'rocket-fling_16x9-cover.png',
-        'designville-merge-design_16x9-cover',
-        'evil-tower-lli_16x9-cover',
-        'idle-zombie-wave_16x9-cover.png',
-
-        'london-black-cab-driver_2x3-cover.png',
-        'kart-racing-championship_2x3-cover.png',
-        'rocket-fling_2x3-cover.png',
-
-        'boxing-championship-3d_2x3-cover.png',
-        'london-air-ambulance_2x3-cover.png',
-        'obby-gym-simulator-escape_16x9-cover',
-        'lucky-block-rush-fight-brainrots_16x9-cover',
-        'baseball-for-brainrot_16x9-cover',
-        'all-out-nju_16x9-cover.png',
-        'forward-assault_2x3-cover.png',
-        'real-or-fake-pawn-shop_2x3-cover.png',
-        'football-manager-journey_2x3-cover.png',
-        'london-padel-club_16x9-cover.png',
+    // Game identifiers, independent of image format or resolution
+    const BLOCKED_GAMES = [
+        'bid-boss',
+        'zero-gravity-battleground',
+        'trump-tower-defense',
+        'eldritch-mob',
+        'london-padel-club',
+        'escape-tsunami-for-brainrots-wfe',
+        'lucky-brainrot-blocks-online-ehx',
+        'gin-rummy-zal',
+        'aod---art-of-defense',
+        'rocket-fling',
+        'designville-merge-design',
+        'evil-tower-lli',
+        'idle-zombie-wave',
+        'london-black-cab-driver',
+        'kart-racing-championship',
+        'boxing-championship-3d',
+        'london-air-ambulance',
+        'obby-gym-simulator-escape',
+        'lucky-block-rush-fight-brainrots',
+        'baseball-for-brainrot',
+        'all-out-nju',
+        'forward-assault',
+        'real-or-fake-pawn-shop',
+        'football-manager-journey'
     ];
 
     const BLUR_AMOUNT = '15px';
     const ATTRIBUTE = 'data-ai-free-blurred';
 
     function shouldBlur(url) {
-        return BLOCKED_IMAGES.some(signature =>
-            url.includes(signature)
+        if (!url) return false;
+
+        return BLOCKED_GAMES.some(game =>
+            url.toLowerCase().includes(game)
         );
     }
 
@@ -64,7 +63,6 @@
 
     function blurImage(img) {
         if (!(img instanceof HTMLImageElement)) return;
-
         if (img.hasAttribute(ATTRIBUTE)) return;
 
         const urls = getImageUrls(img);
@@ -104,26 +102,21 @@
             blurImage(root);
         }
 
-        if (root.querySelectorAll) {
-            root.querySelectorAll('img').forEach(blurImage);
-        }
+        root.querySelectorAll?.('img').forEach(blurImage);
     }
 
     // Initial scan
     scan();
 
-    // Watch for new images and URL changes
+    // Observe newly added images and changed image URLs
     const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
             if (mutation.type === 'attributes') {
-                const target = mutation.target;
+                const img = mutation.target;
 
-                if (target instanceof HTMLImageElement) {
-                    if (target.hasAttribute(ATTRIBUTE)) {
-                        target.removeAttribute(ATTRIBUTE);
-                    }
-
-                    blurImage(target);
+                if (img instanceof HTMLImageElement) {
+                    img.removeAttribute(ATTRIBUTE);
+                    blurImage(img);
                 }
             }
 
@@ -142,17 +135,8 @@
         attributeFilter: ['src', 'srcset', 'data-src']
     });
 
-    // Recheck images as they finish loading
-    document.querySelectorAll('img').forEach(img => {
-        img.addEventListener('load', () => {
-            if (!img.hasAttribute(ATTRIBUTE)) {
-                blurImage(img);
-            }
-        });
-    });
-
     console.log(
-        `[AI-Free Internet] Active: ${BLOCKED_IMAGES.length} image signatures loaded.`
+        `[AI-Free Internet] Active: ${BLOCKED_GAMES.length} game identifiers loaded.`
     );
 
 })();
