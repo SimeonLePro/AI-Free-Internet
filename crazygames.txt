@@ -39,6 +39,7 @@
         'real-or-fake-pawn-shop',
         'football-manager-journey',
         'sports-car-championship',
+        'steal-a-eggs',
     ];
 
     const BLUR_AMOUNT = '15px';
