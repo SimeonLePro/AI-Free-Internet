@@ -64,6 +64,10 @@
         'scrub-shift',
         'london-street-football',
         'european-basketball-championship',
+        'ultimate-plane-upgrade-ies',
+        'escape-road-3',
+        'rally-racer-dirt',
+        'streamer-rise',
     ];
 
     const BLUR_AMOUNT = '15px';
