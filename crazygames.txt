@@ -62,6 +62,7 @@
         'potato-peeler-tycoon',
         'soccer-world-cup-2026',
         'scrub-shift',
+        'london-street-football',
     ];
 
     const BLUR_AMOUNT = '15px';
