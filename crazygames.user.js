@@ -63,6 +63,7 @@
         'soccer-world-cup-2026',
         'scrub-shift',
         'london-street-football',
+        'european-basketball-championship',
     ];
 
     const BLUR_AMOUNT = '15px';
