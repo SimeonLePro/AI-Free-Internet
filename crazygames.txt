@@ -42,6 +42,7 @@
         'steal-a-eggs',
         'hand-over-hand',
         'hazmob-fps-online-shooter',
+        'stickman-chameleon',
     ];
 
     const BLUR_AMOUNT = '15px';
