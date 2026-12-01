@@ -40,6 +40,8 @@
         'lucky-block-rush-fight-brainrots_16x9-cover',
         'baseball-for-brainrot_16x9-cover',
         'all-out-nju_16x9-cover.png'
+        // Version 1.4.0
+        'forward-assault_2x3-cover.png'
     ];
 
     const BLUR_AMOUNT = '15px';
