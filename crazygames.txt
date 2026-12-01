@@ -50,6 +50,18 @@
         'formula-racing-championship',
         'god-mode-city-destroyer',
         'overtake-challenge-3d',
+        'mo-racing-championship',
+        'stuck-in-time',
+        'train-simulator-3d-rvh',
+        'moto-racing-championship',
+        'grand-vegas-police-simulator',
+        'rob-a-garden',
+        'iron-legion',
+        'quizmasters',
+        'gif-game',
+        'potato-peeler-tycoon',
+        'soccer-world-cup-2026',
+        'scrub-shift',
     ];
 
     const BLUR_AMOUNT = '15px';
