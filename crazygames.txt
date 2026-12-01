@@ -2,7 +2,7 @@
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
 // @namespace    https://github.com/AI-Free-Internet
-// @version      1.3.0
+// @version      1.4.1
 // @description  Blur selected images on CrazyGames
 // @match        *://*.crazygames.com/*
 // @grant        none
@@ -13,7 +13,6 @@
     'use strict';
 
     const BLOCKED_IMAGES = [
-        // Original images
         'bid-boss_16x9-cover.png',
         'zero-gravity-battleground_16x9-cover.png',
         'trump-tower-defense_16x9-cover.png',
@@ -28,24 +27,21 @@
         'evil-tower-lli_16x9-cover',
         'idle-zombie-wave_16x9-cover.png',
 
-        // Version 1.2.0
         'london-black-cab-driver_2x3-cover.png',
         'kart-racing-championship_2x3-cover.png',
         'rocket-fling_2x3-cover.png',
 
-        // Version 1.3.0
         'boxing-championship-3d_2x3-cover.png',
         'london-air-ambulance_2x3-cover.png',
         'obby-gym-simulator-escape_16x9-cover',
         'lucky-block-rush-fight-brainrots_16x9-cover',
         'baseball-for-brainrot_16x9-cover',
-        'all-out-nju_16x9-cover.png'
-        // Version 1.4.0
+        'all-out-nju_16x9-cover.png',
         'forward-assault_2x3-cover.png'
     ];
 
     const BLUR_AMOUNT = '15px';
-    const BLURRED_ATTRIBUTE = 'data-ai-free-blurred';
+    const ATTRIBUTE = 'data-ai-free-blurred';
 
     function shouldBlur(url) {
         return BLOCKED_IMAGES.some(signature =>
@@ -53,21 +49,26 @@
         );
     }
 
-    function revealImage(img) {
-        img.style.setProperty('filter', 'none', 'important');
-        img.removeAttribute(BLURRED_ATTRIBUTE);
-        img.title = 'AI-Free Internet - Image revealed';
+    function getImageUrls(img) {
+        return [
+            img.currentSrc,
+            img.src,
+            img.getAttribute('src'),
+            img.getAttribute('data-src'),
+            img.getAttribute('srcset')
+        ].filter(Boolean);
     }
 
     function blurImage(img) {
         if (!(img instanceof HTMLImageElement)) return;
-        if (img.hasAttribute(BLURRED_ATTRIBUTE)) return;
 
-        const url = img.currentSrc || img.src;
+        if (img.hasAttribute(ATTRIBUTE)) return;
 
-        if (!url || !shouldBlur(url)) return;
+        const urls = getImageUrls(img);
 
-        img.setAttribute(BLURRED_ATTRIBUTE, 'true');
+        if (!urls.some(shouldBlur)) return;
+
+        img.setAttribute(ATTRIBUTE, 'true');
 
         img.style.setProperty(
             'filter',
@@ -90,7 +91,8 @@
         img.title = 'AI-Free Internet - Click to reveal';
 
         img.addEventListener('click', () => {
-            revealImage(img);
+            img.style.setProperty('filter', 'none', 'important');
+            img.title = 'AI-Free Internet - Image revealed';
         }, { once: true });
     }
 
@@ -99,15 +101,29 @@
             blurImage(root);
         }
 
-        root.querySelectorAll?.('img').forEach(blurImage);
+        if (root.querySelectorAll) {
+            root.querySelectorAll('img').forEach(blurImage);
+        }
     }
 
     // Initial scan
     scan();
 
-    // Watch for dynamically added images
+    // Watch for new images and URL changes
     const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
+            if (mutation.type === 'attributes') {
+                const target = mutation.target;
+
+                if (target instanceof HTMLImageElement) {
+                    if (target.hasAttribute(ATTRIBUTE)) {
+                        target.removeAttribute(ATTRIBUTE);
+                    }
+
+                    blurImage(target);
+                }
+            }
+
             mutation.addedNodes.forEach(node => {
                 if (node.nodeType === Node.ELEMENT_NODE) {
                     scan(node);
@@ -118,7 +134,22 @@
 
     observer.observe(document.documentElement, {
         childList: true,
-        subtree: true
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['src', 'srcset', 'data-src']
     });
+
+    // Recheck images as they finish loading
+    document.querySelectorAll('img').forEach(img => {
+        img.addEventListener('load', () => {
+            if (!img.hasAttribute(ATTRIBUTE)) {
+                blurImage(img);
+            }
+        });
+    });
+
+    console.log(
+        `[AI-Free Internet] Active: ${BLOCKED_IMAGES.length} image signatures loaded.`
+    );
 
 })();
