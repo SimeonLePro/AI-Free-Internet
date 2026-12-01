@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
-// @namespace    https://github.com/AI-Free-Internet
+// @namespace    https://github.com/SimeonLePro/AI-Free-Internet
 // @version      2.0.0
 // @description  Blur selected game images on CrazyGames
 // @match        *://*.crazygames.com/*
