@@ -43,6 +43,7 @@
         'hand-over-hand',
         'hazmob-fps-online-shooter',
         'stickman-chameleon',
+        'treasure-hunter-mqc',
     ];
 
     const BLUR_AMOUNT = '15px';
