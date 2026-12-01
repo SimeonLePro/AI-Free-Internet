@@ -37,7 +37,7 @@
         'all-out-nju',
         'forward-assault',
         'real-or-fake-pawn-shop',
-        'football-manager-journey'
+        'football-manager-journey',
         'sports-car-championship',
     ];
 
