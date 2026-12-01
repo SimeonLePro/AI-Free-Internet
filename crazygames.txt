@@ -40,6 +40,7 @@
         'forward-assault_2x3-cover.png',
         'real-or-fake-pawn-shop_2x3-cover.png',
         'football-manager-journey_2x3-cover.png',
+        'london-padel-club_16x9-cover.png',
     ];
 
     const BLUR_AMOUNT = '15px';
