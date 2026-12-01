@@ -41,6 +41,7 @@
         'sports-car-championship',
         'steal-a-eggs',
         'hand-over-hand',
+        'hazmob-fps-online-shooter',
     ];
 
     const BLUR_AMOUNT = '15px';
