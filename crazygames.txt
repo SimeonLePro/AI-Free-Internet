@@ -40,6 +40,7 @@
         'football-manager-journey',
         'sports-car-championship',
         'steal-a-eggs',
+        'hand-over-hand',
     ];
 
     const BLUR_AMOUNT = '15px';
