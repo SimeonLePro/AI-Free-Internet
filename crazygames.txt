@@ -1,1 +1,110 @@
 
+// ==UserScript==
+// @name         AI-Free Internet - CrazyGames
+// @namespace    https://github.com/AI-Free-Internet
+// @version      1.1.0
+// @description  Blur selected AI-generated images on CrazyGames
+// @match        *://*.crazygames.com/*
+// @grant        none
+// @run-at       document-idle
+// ==/UserScript==
+
+(() => {
+    'use strict';
+
+    // Images reported for filtering
+    const BLOCKED_IMAGES = [
+        'bid-boss_16x9-cover.png',
+        'zero-gravity-battleground_16x9-cover.png',
+        'trump-tower-defense_16x9-cover.png',
+        'eldritch-mob_16x9-cover.png',
+        'london-padel-club_2x3-cover.png',
+        'escape-tsunami-for-brainrots-wfe_16x9-cover',
+        'lucky-brainrot-blocks-online-ehx_16x9-cover',
+        'gin-rummy-zal_16x9-cover.png',
+        'aod---art-of-defense_16x9-cover.png',
+        'rocket-fling_16x9-cover.png',
+        'designville-merge-design_16x9-cover',
+        'evil-tower-lli_16x9-cover',
+        'idle-zombie-wave_16x9-cover.png'
+    ];
+
+    const BLUR_AMOUNT = '15px';
+    const HIDDEN_ATTRIBUTE = 'data-ai-free-blurred';
+
+    function shouldBlur(url) {
+        return BLOCKED_IMAGES.some(signature =>
+            url.includes(signature)
+        );
+    }
+
+    function revealImage(img) {
+        img.style.setProperty('filter', 'none', 'important');
+        img.removeAttribute(HIDDEN_ATTRIBUTE);
+        img.title = 'AI-Free Internet - Image revealed';
+    }
+
+    function blurImage(img) {
+        if (!(img instanceof HTMLImageElement)) return;
+        if (img.hasAttribute(HIDDEN_ATTRIBUTE)) return;
+
+        const url = img.currentSrc || img.src;
+
+        if (!url || !shouldBlur(url)) return;
+
+        img.setAttribute(HIDDEN_ATTRIBUTE, 'true');
+
+        img.style.setProperty(
+            'filter',
+            `blur(${BLUR_AMOUNT})`,
+            'important'
+        );
+
+        img.style.setProperty(
+            'transition',
+            'filter 0.2s ease',
+            'important'
+        );
+
+        img.style.setProperty(
+            'cursor',
+            'pointer',
+            'important'
+        );
+
+        img.title = 'AI-Free Internet - Click to reveal';
+
+        img.addEventListener('click', () => {
+            revealImage(img);
+        }, { once: true });
+    }
+
+    function scan(root = document) {
+        if (root instanceof HTMLImageElement) {
+            blurImage(root);
+        }
+
+        root.querySelectorAll?.('img').forEach(blurImage);
+    }
+
+    // Initial scan
+    scan();
+
+    // Watch for dynamically loaded images
+    const observer = new MutationObserver(mutations => {
+        for (const mutation of mutations) {
+            mutation.addedNodes.forEach(node => {
+                if (node.nodeType === Node.ELEMENT_NODE) {
+                    scan(node);
+                }
+            });
+        }
+    });
+
+    observer.observe(document.documentElement, {
+        childList: true,
+        subtree: true
+    });
+
+})();
+
