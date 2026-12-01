@@ -2,8 +2,8 @@
 // ==UserScript==
 // @name         AI-Free Internet - CrazyGames
 // @namespace    https://github.com/AI-Free-Internet
-// @version      1.1.0
-// @description  Blur selected AI-generated images on CrazyGames
+// @version      1.2.0
+// @description  Blur selected images on CrazyGames
 // @match        *://*.crazygames.com/*
 // @grant        none
 // @run-at       document-idle
@@ -12,7 +12,6 @@
 (() => {
     'use strict';
 
-    // Images reported for filtering
     const BLOCKED_IMAGES = [
         'bid-boss_16x9-cover.png',
         'zero-gravity-battleground_16x9-cover.png',
@@ -26,11 +25,16 @@
         'rocket-fling_16x9-cover.png',
         'designville-merge-design_16x9-cover',
         'evil-tower-lli_16x9-cover',
-        'idle-zombie-wave_16x9-cover.png'
+        'idle-zombie-wave_16x9-cover.png',
+
+        // New images
+        'london-black-cab-driver_2x3-cover.png',
+        'kart-racing-championship_2x3-cover.png',
+        'rocket-fling_2x3-cover.png'
     ];
 
     const BLUR_AMOUNT = '15px';
-    const HIDDEN_ATTRIBUTE = 'data-ai-free-blurred';
+    const BLURRED_ATTRIBUTE = 'data-ai-free-blurred';
 
     function shouldBlur(url) {
         return BLOCKED_IMAGES.some(signature =>
@@ -40,19 +44,19 @@
 
     function revealImage(img) {
         img.style.setProperty('filter', 'none', 'important');
-        img.removeAttribute(HIDDEN_ATTRIBUTE);
+        img.removeAttribute(BLURRED_ATTRIBUTE);
         img.title = 'AI-Free Internet - Image revealed';
     }
 
     function blurImage(img) {
         if (!(img instanceof HTMLImageElement)) return;
-        if (img.hasAttribute(HIDDEN_ATTRIBUTE)) return;
+        if (img.hasAttribute(BLURRED_ATTRIBUTE)) return;
 
         const url = img.currentSrc || img.src;
 
         if (!url || !shouldBlur(url)) return;
 
-        img.setAttribute(HIDDEN_ATTRIBUTE, 'true');
+        img.setAttribute(BLURRED_ATTRIBUTE, 'true');
 
         img.style.setProperty(
             'filter',
@@ -90,7 +94,7 @@
     // Initial scan
     scan();
 
-    // Watch for dynamically loaded images
+    // Watch for dynamically added images
     const observer = new MutationObserver(mutations => {
         for (const mutation of mutations) {
             mutation.addedNodes.forEach(node => {
@@ -107,4 +111,3 @@
     });
 
 })();
-
