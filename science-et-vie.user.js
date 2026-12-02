@@ -1,8 +1,7 @@
-```javascript
 // ==UserScript==
 // @name         AI-Free Internet - Science & Vie
 // @namespace    https://github.com/AI-Free-Internet
-// @version      1.0.0
+// @version      1.0.1
 // @description  Blur selected elements on Science & Vie
 // @match        *://www.science-et-vie.com/*
 // @grant        none
@@ -16,12 +15,11 @@
 
     // Éléments à flouter
     const BLOCKED_SELECTORS = [
-    '.resume-article-header',
-    '.resume-article > .ads.device-desktop',
-    '.rw-partner-placeholder.vsly-player',
-    '.bc1.edisound_widget-container',
-    'a[href*="kiosquemag.com/bons-plans/sv-premium-test"]'
-];
+        '.resume-article-header',
+        '.resume-article > .ads.device-desktop',
+        '.rw-partner-placeholder.vsly-player',
+        '.bc1.edisound_widget-container',
+        'a[href*="kiosquemag.com/bons-plans/sv-premium-test"]'
     ];
 
     function blurElement(element) {
@@ -43,10 +41,13 @@
         element.dataset.aiFreeBlurred = 'true';
         element.title = 'AI-Free Internet - Cliquer pour révéler';
 
-        element.addEventListener('click', () => {
+        element.addEventListener('click', event => {
+            // Le premier clic révèle seulement (pas de navigation pour les liens)
+            event.preventDefault();
+            event.stopPropagation();
             element.style.setProperty('filter', 'none', 'important');
             element.title = 'AI-Free Internet - Élément révélé';
-        }, { once: true });
+        }, { once: true, capture: true });
     }
 
     function scan(root = document) {
@@ -80,4 +81,3 @@
         `[AI-Free Internet] Science & Vie actif : ${BLOCKED_SELECTORS.length} sélecteurs.`
     );
 })();
-```
