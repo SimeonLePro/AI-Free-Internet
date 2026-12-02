@@ -96,6 +96,7 @@
         'miami-rideout-edt',
         'blombo-io',
         'italian-brainrot-clicker-usp',
+        'airline-pilot-simulator-3d',
     ];
 
     const BLUR_AMOUNT = '15px';
