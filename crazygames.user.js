@@ -97,6 +97,14 @@
         'blombo-io',
         'italian-brainrot-clicker-usp',
         'airline-pilot-simulator-3d',
+        'european-futsal-championship',
+        'road-to-glory-champions-league-aip',
+        'driving-test-simulator-3d',
+        'leaf-cleanup-simulator',
+        'clean-the-moon-spd',
+        'beach-soccer-championship',
+        'lucky-block-dino-fight',
+ 
     ];
 
     const BLUR_AMOUNT = '15px';
