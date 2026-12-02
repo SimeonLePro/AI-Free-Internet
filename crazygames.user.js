@@ -105,7 +105,17 @@
         'clean-the-moon-spd',
         'beach-soccer-championship',
         'lucky-block-dino-fight',
- 
+        'idle-bakery-cafe',
+        'beach-party-life',
+        'dig-for-the-lost-drive',
+        'slime-mine-heist',
+        'banana-banh-mi',
+        'rig-of-the-dead',
+        'march-io',
+        'fossil-rush',
+        'hearthfrost-rcn',
+        'spider-brawler-city-fighter',
+        'aerolinea-tycoon',
     ];
 
     const BLUR_AMOUNT = '15px';
