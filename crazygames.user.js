@@ -95,6 +95,7 @@
         'dirty-planet-drv',
         'miami-rideout-edt',
         'blombo-io',
+        'italian-brainrot-clicker-usp',
     ];
 
     const BLUR_AMOUNT = '15px';
