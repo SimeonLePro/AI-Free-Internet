@@ -93,6 +93,7 @@
         'pop-the-bubble',
         'dino-frenzy',
         'dirty-planet-drv',
+        'miami-rideout-edt',
     ];
 
     const BLUR_AMOUNT = '15px';
