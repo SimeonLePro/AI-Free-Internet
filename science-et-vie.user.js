@@ -16,12 +16,12 @@
 
     // Éléments à flouter
     const BLOCKED_SELECTORS = [
-        '.resume-article-header',
-        '.resume-article > .ads.device-desktop',
-        '.rw-partner-placeholder.vsly-player',
-        'youtube.png',
-        '.bc1.edisound_widget-container',
-        '[href="https://www.kiosquemag.com/bons-plans/sv-premium-test"]',
+    '.resume-article-header',
+    '.resume-article > .ads.device-desktop',
+    '.rw-partner-placeholder.vsly-player',
+    '.bc1.edisound_widget-container',
+    'a[href*="kiosquemag.com/bons-plans/sv-premium-test"]'
+];
     ];
 
     function blurElement(element) {
