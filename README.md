@@ -19,26 +19,39 @@ The goal is to make browsing the web more enjoyable for people who prefer human-
 
 | Website | Filter | Status |
 |---|---|---|
-| CrazyGames | [crazygames.txt](filters/crazygames.txt) | 🚧 In development |
-| Google Images | Coming soon | ⏳ Planned |
-| Pinterest | Coming soon | ⏳ Planned |
-| YouTube | Coming soon | ⏳ Planned |
-| Reddit | Coming soon | ⏳ Planned |
-| Instagram | Coming soon | ⏳ Planned |
-| Facebook | Coming soon | ⏳ Planned |
-| TikTok | Coming soon | ⏳ Planned |
-| X (Twitter) | Coming soon | ⏳ Planned |
+| CrazyGames | [crazygames.user.js](filters/crazygames.user.js) | 🚧 In development |
+| Y8 | [Y8.user.js](filters/Y8.user.js) | ✔ Finished |
+| Poki | [poki.user.js](filters/poki.user.js) | 🚧 In development |
+| Science Et vie | [science-et-vie.user.js](filters/science-et-vie.user.js) | ✔ Finished
 
 *More websites will be added over time.*
 
 ## 📥 Installation
 
-1. Install [uBlock Origin](https://github.com/gorhill/uBlock).
-2. Open the uBlock Origin dashboard.
-3. Go to **Filter lists**.
-4. Find the **Import** option under Custom.
-5. Paste the URL of the filter list you want to use.
-6. Click **Apply changes**.
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Open the [AI-Free Internet repository](https://github.com/SimeonLePro/AI-Free-Internet).
+3. Browse the `filters` folder.
+4. Choose the userscript for the website you want to filter.
+5. Open the corresponding `.user.js` file.
+6. Click **Raw** to open the raw userscript.
+7. Tampermonkey will prompt you to install it.
+8. Click **Install**.
+
+Repeat these steps for each website you want to filter.
+
+### 🔄 Automatic Updates
+
+AI-Free Internet userscripts support automatic updates through GitHub.
+
+1. Open the Tampermonkey dashboard.
+2. Go to **Utilities**.
+3. Click **Check for userscript updates**.
+
+Tampermonkey will check GitHub for available updates.
+
+### 🌐 Supported Websites
+
+Each website has its own userscript. Install only the ones you want to use.
 
 ## ⚠️ Limitations
 
