@@ -2,9 +2,11 @@
 
 **Less AI slop. More human creativity.**
 
-AI-Free Internet is an open-source collection of [uBlock Origin](https://github.com/gorhill/uBlock) filter lists designed to hide AI-generated images and content across the internet.
+AI-Free Internet is an open-source collection of [Tampermonkey](https://www.tampermonkey.net/) userscripts designed to blur unwanted images and content across various websites.
 
-The goal is to make browsing the web more enjoyable for people who prefer human-created content.
+The goal is to make browsing the web more enjoyable by allowing users to filter out content they don't want to see, including AI-generated images and other unwanted content.
+
+Each userscript targets a specific website and can be customized and expanded by the community.
 
 ## 🎯 Features
 
