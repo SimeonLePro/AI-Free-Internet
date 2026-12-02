@@ -94,6 +94,7 @@
         'dino-frenzy',
         'dirty-planet-drv',
         'miami-rideout-edt',
+        'blombo-io',
     ];
 
     const BLUR_AMOUNT = '15px';
